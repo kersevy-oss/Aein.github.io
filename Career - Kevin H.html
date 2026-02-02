@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Software Developer Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            border-left: 5px solid #2a5298;
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eef2f7;
+            padding: 6px 12px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .project {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+        }
+
+        a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Software Developer</h1>
+    <p>High School Student | Interested in Software & Aviation Technology</p>
+</header>
+
+<section>
+    <h2>About Me</h2>
+    <p>
+        I am a high school student with interest in software development.
+        I plan to explore how software is used in aviation and aerospace fields, and
+        aim to combine computer science skills with future engineering studies.
+    </p>
+</section>
+
+<section>
+    <h2>Skills & Tools</h2>
+
+    <h3>Programming Languages</h3>
+    <span class="tag">Python</span>
+    <span class="tag">HTML</span>
+    <span class="tag">C++</span>
+    <span class="tag">Java (Learning)</span>
+
+    <h3>Tools & Environments</h3>
+    <span class="tag">VS Code</span>
+    <span class="tag">PyCharm</span>
+    <span class="tag">GitHub</span>
+
+    <h3>Concepts</h3>
+    <span class="tag">Basic Algorithms</span>
+    <span class="tag">Programming Logic</span>
+    <span class="tag">Software Training & Practice</span>
+</section>
+
+<section>
+    <h2>Part 1: Computer Science Job Research</h2>
+
+    <p><strong>Job Title:</strong> Software Developer</p>
+
+    <p><strong>Sources:</strong></p> 
+<ul>
+    <li>
+        <a href="https://ae.indeed.com/jobs?q=Software+Developer&l=&from=searchOnHP&vjk=0b1ec00817449866" 
+           target="_blank">
+           Back-end Developer (ITS DiceTek LLC) – Indeed
+        </a>
+    </li>
+    <li>
+        <a href="https://www.linkedin.com/jobs/view/software-engineer-junior-level-at-boeing-4353493523" 
+           target="_blank">
+           Junior Software Engineer (Boeing) – LinkedIn
+        </a>
+    </li>
+</ul>
+
+
+    <p>
+        <strong>Job Summary:</strong><br>
+        Software developers design and build software and web applications.
+        They write code to complete tasks, collaborate with front-end developers,
+        maintain system stability, and develop products for users, companies, or clients.
+    </p>
+</section>
+
+<section>
+    <h2>Part 2: What the Job Is Really Like</h2>
+
+    <h3>A Typical Day</h3>
+    <p>
+        A typical workday includes arriving at the office in the morning, logging into internal systems,
+        reviewing project requirements, writing and debugging code, and collaborating with teammates.
+        Developers often attend meetings to review progress and may work overtime to meet deadlines.
+    </p>
+
+    <button onclick="toggleDay()">Show More</button>
+
+    <div id="dayDetail" class="hidden">
+        <p>
+            Tasks include running existing projects, reading documentation, fixing bugs,
+            testing interfaces, discussing issues with team members, and attending daily review meetings.
+        </p>
+    </div>
+
+    <h3>School vs. Real Work</h3>
+    <ul>
+        <li>School assignments usually allow more time and flexibility, while real projects require strict delivery standards.</li>
+        <li>Academic work is often individual, but professional development relies heavily on teamwork.</li>
+        <li>Real-world problems are more complex and may not have a single correct solution.</li>
+    </ul>
+
+    <h3>Skills Needed</h3>
+    <p><strong>Technical:</strong> HTML, CSS, JavaScript basics, databases, front-end knowledge, and integrated software training.</p>
+    <p><strong>Professional:</strong> Team collaboration, communication, adaptability, and problem-solving.</p>
+
+    <h3>Typical Requirements</h3>
+    <p>
+        Most job postings require a computer-related bachelor's degree.
+        Many roles ask for several years of experience or an equivalent combination
+        of education and technical background, and familiarity with technologies such as
+        Java, React, HTML, XML, and databases.
+    </p>
+</section>
+
+<section>
+    <h2>Project Showcase</h2>
+
+    <div class="project">
+        <h3>Schulte Grid Game (Python)</h3>
+        <p>
+            A small game developed while learning Python. It helps beginners practice
+            programming logic through interactive gameplay.
+        </p>
+
+        <button onclick="toggleProject()">Show More</button>
+
+        <div id="projectDetail" class="hidden">
+            <p>
+                The project was created as a learning exercise. In the future, it could be
+                expanded with visual enhancements and an online ranking system to allow
+                friends to compete.
+            </p>
+            <p>
+                <strong>Visual Proof:</strong><br>
+                The project is uploaded to GitHub.
+                <br>
+                <!-- TODO: 替换为你的 GitHub 仓库链接 -->
+                <a href="https://github.com/kersevy-oss/Aein.github.io/blob/main/%E8%88%92%E5%B0%94%E7%89%B9%E6%96%B9%E6%A0%BC.html" target="_blank">View on GitHub</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>
+        GitHub Profile:
+        <!-- TODO: 替换为你的 GitHub 主页链接 -->
+        <a href="https://github.com/kersevy-oss/Aein.github.io" target="_blank">github.com/kersevy-oss/Aein.github.io</a>
+    </p>
+</footer>
+
+<script>
+    function toggleDay() {
+        const el = document.getElementById("dayDetail");
+        el.classList.toggle("hidden");
+    }
+
+    function toggleProject() {
+        const el = document.getElementById("projectDetail");
+        el.classList.toggle("hidden");
+    }
+</script>
+
+</body>
+</html>

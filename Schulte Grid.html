@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>舒尔特方格训练</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 60px;
+      padding: 5px;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    #timer {
+      margin: 10px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .cell {
+      background: white;
+      border: 2px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .cell.correct {
+      background: #b6f2c2;
+    }
+
+    .cell.wrong {
+      background: #f5b5b5;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>舒尔特方格</h1>
+
+  <div class="controls">
+    阶数：
+    <input type="number" id="size" value="5" min="2" max="10">
+    <button onclick="startGame()">开始</button>
+  </div>
+
+  <div id="timer">时间：0.00 秒</div>
+
+  <div id="grid" class="grid"></div>
+
+  <script>
+    let current = 1;
+    let startTime = null;
+    let timerInterval = null;
+
+    function startGame() {
+      const size = parseInt(document.getElementById("size").value);
+      const grid = document.getElementById("grid");
+
+      current = 1;
+      grid.innerHTML = "";
+      grid.style.gridTemplateColumns = `repeat(${size}, 70px)`;
+
+      const numbers = [];
+      for (let i = 1; i <= size * size; i++) {
+        numbers.push(i);
+      }
+
+      shuffle(numbers);
+
+      numbers.forEach(num => {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.textContent = num;
+        cell.style.width = "70px";
+        cell.style.height = "70px";
+
+        cell.onclick = () => handleClick(cell, num);
+        grid.appendChild(cell);
+      });
+
+      resetTimer();
+    }
+
+    function handleClick(cell, num) {
+      if (num === current) {
+        cell.classList.add("correct");
+
+        if (current === 1) {
+          startTimer();
+        }
+
+        current++;
+
+        if (current > document.querySelectorAll(".cell").length) {
+          stopTimer();
+          alert("完成！用时：" + document.getElementById("timer").textContent);
+        }
+      } else {
+        cell.classList.add("wrong");
+        setTimeout(() => cell.classList.remove("wrong"), 300);
+      }
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    function startTimer() {
+      startTime = Date.now();
+      timerInterval = setInterval(updateTimer, 10);
+    }
+
+    function updateTimer() {
+      const elapsed = (Date.now() - startTime) / 1000;
+      document.getElementById("timer").textContent =
+        "时间：" + elapsed.toFixed(2) + " 秒";
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      document.getElementById("timer").textContent = "时间：0.00 秒";
+    }
+  </script>
+
+</body>
+</html>
